@@ -1,0 +1,96 @@
+# Introduction
+
+`pico-cec` now presents itself as a composite USB device to the host system:
+* Human Interface Device (HID)
+* for sending mapped key entries
+* Communications and CDC Control (CDC)
+* for a basic command line interface over serial
+
+This guide covers the CDC behaviour of `pico-cec` and a basic CLI overview.
+
+# Warning
+
+Multi-core serial port access on the RP2040 is slightly unstable. This instability results in a full system hang with the blink LED ceasing.
+It does not occur if you are not using the serial port.
+Recovery is achieved by pressing the reset button.
+
+Upstream pico-sdk and FreeRTOS kernel appear to have multiple fixes, some of which are not yet released.
+For now, `pico-cec` has added some arbitrary delays in the serial handling code to minimise (but not prevent the problem).
+
+Until upstream has released the fixes, and we have verified (somehow) they are effective, please use the command line interface with caution.
+
+# Serial Port Access
+
+On a Linux system, `pico-cec` will typically appear as a hotplug USB tty device like `/dev/ttyACM0`.
+Access is via your favourite terminal client, for example `screen`, like so:
+```
+$ screen /dev/ttyACM0 115200
+```
+where `115200` is the baud rate (and usually not required).
+
+# Command Line Interface (CLI)
+
+## Overview
+
+The CLI is a basic text input/output command line driven system. It features basic tab completion and history.
+Help is available via the `help` command.
+Similar to some network device configuration, changing parameters and saving changes are separate functions. This allows us to:
+* avoid unnecessary flash writes
+* eventually support ephemeral changes
+
+## Commands
+
+### `save`
+
+Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
+
+### `set`
+Change a configuration parameter:
+* `(config {edid_delay_ms|physical_address} <value>)|(keymap <value>)`
+   * `edid_delay_ms` - the delay in milliseconds during boot before issuing the EDID request over DDC
+      * eg. `set config edid_delay_ms 10000`
+         * delay for 10s before trying to auto-detect the physical address
+         * useful to avoid interfering with HDMI source's EDID probe
+      * default = 5000ms
+   * `physical_address` - hardcode the physical CEC address
+      * eg. `set physical_address 2200`
+         * prevent auto-EDID and hardcode `pico-cec` to address '2.2.0.0'
+         * useful if EDID probing _just won't work_
+      * default = 0000 (no hardcode, use auto-EDID)
+   * `keymap` - set the keymap
+      * eg. `set keymap kodi`
+         * use the kodi keymap
+         * not useful today, maybe expanded in future
+      * default = kodi (only kodi is supported at this time)
+
+### `show {cec|config|keymap|(stats {cec|cpu})|version}`
+Display information.
+* `cec`
+   * display runtime CEC information
+   * eg. `show cec`
+   * useful for determining EDID probe failure (physical address is 0x0000) and the hammer approach is desired (`set config physical_address xxxx`)
+* `config`
+   * display current configuration parameters
+   * eg. `show config`
+* `keymap`
+   * display the current CEC command to key stroke mapping
+* `stats {cec|cpu}`
+   * display basic stats
+   * eg. `show stats cec`
+      * display CEC frame counters
+      * interesting and perhaps useful in future for debugging
+   * eg. `show stats cpu`
+      * display uptime and CPU usage for each task
+      * uptime is interesting, CPU usage by task isn't (`pico-cec` idles a lot)
+* `version`
+   * eg. `show version`
+   * display the version
+
+### `reboot [bootsel]`
+Reboot the system
+* eg. `reboot`
+   * reboot the system for saved changes to take effect
+* eg. `reboot bootsel`
+   * reboot into boot select mode
+   * this is equivalent to holding 'boot + reset'
+   * useful for development and avoiding touching the hardware
