@@ -2,9 +2,9 @@
 
 `pico-cec` now presents itself as a composite USB device to the host system:
 * Human Interface Device (HID)
-* for sending mapped key entries
+   * for sending mapped key entries
 * Communications and CDC Control (CDC)
-* for a basic command line interface over serial
+   * for a basic command line interface over serial
 
 This guide covers the CDC behaviour of `pico-cec` and a basic CLI overview.
 
