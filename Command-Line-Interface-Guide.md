@@ -40,13 +40,24 @@ Similar to some network device configuration, changing parameters and saving cha
 
 ## Commands
 
-### `save`
+### `debug {on|off}`
+Control debugging trace output:
+* eg. `debug on`
+   * enable debug output
+* eg. `debug off`
+   * disable debug output
 
+### `query {edid}`
+Perform a system query:
+* eg. `query edid`
+   * issue EDID request over DDC to probe physical address
+
+### `save`
 Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
 
-### `set`
+### `set (config {edid_delay_ms|physical_address} <value>)|(keymap <value>)`
 Change a configuration parameter:
-* `(config {edid_delay_ms|physical_address} <value>)|(keymap <value>)`
+* `config {edid_delay_ms|physical_address} <value>`
    * `edid_delay_ms` - the delay in milliseconds during boot before issuing the EDID request over DDC
       * eg. `set config edid_delay_ms 10000`
          * delay for 10s before trying to auto-detect the physical address
@@ -57,11 +68,11 @@ Change a configuration parameter:
          * prevent auto-EDID and hardcode `pico-cec` to address '2.2.0.0'
          * useful if EDID probing _just won't work_
       * default = 0000 (no hardcode, use auto-EDID)
-   * `keymap` - set the keymap
-      * eg. `set keymap kodi`
-         * use the kodi keymap
-         * not useful today, maybe expanded in future
-      * default = kodi (only kodi is supported at this time)
+* `keymap <value>` - set the keymap
+   * eg. `set keymap kodi`
+      * use the kodi keymap
+      * not useful today, maybe expanded in future
+   * default = kodi (only kodi is supported at this time)
 
 ### `show {cec|config|keymap|(stats {cec|cpu})|version}`
 Display information.
