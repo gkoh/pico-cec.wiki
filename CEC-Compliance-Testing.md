@@ -18,7 +18,7 @@ To run the full battery of tests:
 cec-compliance --skip-info --remote 4
 ```
 
-Fuzz testing will send infinitely dodgy CEC frames to the target until an error occurs, to run:
+Fuzz testing will infinitely send dodgy CEC frames to the target until an error occurs, to run:
 ```
 cec-compliance --skip-info --remote 4 --test-fuzzing
 ```
