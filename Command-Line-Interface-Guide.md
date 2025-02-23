@@ -8,17 +8,6 @@
 
 This guide covers the CDC behaviour of `pico-cec` and a basic CLI overview.
 
-# Warning
-
-Multi-core serial port access on the RP2040 is slightly unstable. This instability results in a full system hang with the blink LED ceasing.
-It does not occur if you are not using the serial port.
-Recovery is achieved by pressing the reset button.
-
-Upstream pico-sdk and FreeRTOS kernel appear to have multiple fixes, some of which are not yet released.
-For now, `pico-cec` has added some arbitrary delays in the serial handling code to minimise (but not prevent the problem).
-
-Until upstream has released the fixes, and we have verified (somehow) they are effective, please use the command line interface with caution.
-
 # Serial Port Access
 
 On a Linux system, `pico-cec` will typically appear as a hotplug USB tty device like `/dev/ttyACM0`.
