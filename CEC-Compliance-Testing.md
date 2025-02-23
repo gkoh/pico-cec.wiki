@@ -30,6 +30,8 @@ In the run, there is one warning, which is interpreted as 'expected' as the test
 There are a number of 'OK (unexpected)' as the original CEC handler was designed for audio systems.
 
 ```
+# cec-compliance --version
+cec-compliance 1.26.1
 # cec-compliance --skip-info --remote 4
 
 Find remote devices:
