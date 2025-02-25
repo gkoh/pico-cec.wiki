@@ -24,6 +24,14 @@ cec-compliance --skip-info --remote 4 --test-fuzzing
 ```
 and hit 'CTRL-C' to stop.
 
+> [!WARNING]
+> Be careful with fuzz testing and the host target.
+> As `pico-cec` is also an HID device, the fuzzing eventually manages to generate valid `User Control Pressed` CEC messages, such as this:
+> ```
+> [    451823] 01 -> 04: [User Control Pressed][9]
+> ```
+> but without a corresponding `User Control Released` message, `9` is spammed continuously to the connected system.
+
 ## Results
 As of v0.2.2, `pico-cec` is now able to pass cec-compliance testing and survives one hour of fuzz testing.
 In the run, there is one warning, which is interpreted as 'expected' as the test configuration did not involve a television.
