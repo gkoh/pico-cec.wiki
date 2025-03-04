@@ -32,6 +32,82 @@ and hit 'CTRL-C' to stop.
 > ```
 > but without a corresponding `User Control Released` message, `9` is spammed continuously to the connected system.
 
+## Test Configuration
+
+### Hardware Requirements
+* 1x `pico-cec`
+* 1x Raspberry Pi (with CEC) (RPi 400 used here)
+* 1x TV or HDMI Display
+* 1x USB-C cable
+* 2x HDMI cable
+
+### Topology
+```mermaid
+graph LR;
+    PWR[Power Source/Computer] --USB-C--> pico-cec;
+    RPI[Raspberry Pi] --HDMI--> pico-cec;
+    pico-cec --HDMI--> HDMI[HDMI Display];
+```
+
+### Test Execution
+The Raspberry Pi needs to be installed with a Linux distribution along with the `cec-ctl` and `cec-compliance` tools.
+These are typically available in the `v4l-utils` package.
+
+In this configuration, LibreELEC is used, which includes all the necessary software.
+
+On the Raspberry Pi, issue the following:
+```
+$ cec-ctl --tv
+$ cec-ctl --show-topology
+Driver Info:
+	Driver Name                : vc4_hdmi
+	Adapter Name               : vc4-hdmi-0
+	Capabilities               : 0x0000010e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Connector Info
+	Driver version             : 6.6.70
+	Available Logical Addresses: 1
+	DRM Connector Info         : card 0, connector 32
+	Physical Address           : 1.0.0.0
+	Logical Address Mask       : 0x4000
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'TV'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : 14 (Specific)
+	    Primary Device Type    : TV
+	    Logical Address Type   : TV
+	    All Device Types       : TV
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+	System Information for device 4 (Playback Device 1) from device 14 (Specific):
+		CEC Version                : 1.3a
+		Physical Address           : 3.0.0.0
+		Primary Device Type        : Playback
+		Vendor ID                  : 0x0010fa, 4346
+		OSD Name                   : 'Pico-CEC'
+		Power Status               : On
+
+	Topology:
+
+	    1.0.0.0: Specific
+	    3.0.0.0: Playback Device 1
+```
+
+Note `pico-cec` has been detected and identified on the CEC bus as '3.0.0.0: Playback Device 1'.
+`Playback Device 1` maps to a logical address of `4`.
+
+To run compliance:
+```
+$ cec-compliance --skip-info --remote 4
+< lots of stuff, see below>
+```
+
 ## Results
 As of v0.2.2, `pico-cec` is now able to pass cec-compliance testing and survives one hour of fuzz testing.
 In the run, there is one warning, which is interpreted as 'expected' as the test configuration did not involve a television.
