@@ -73,7 +73,7 @@ Change a configuration parameter:
       * not useful today, maybe expanded in future
    * default = kodi (only kodi is supported at this time)
 
-### `show {cec|config|keymap|(stats {cec|cpu})|version}`
+### `show {cec|config|keymap|(stats {cec|cpu|tasks})|version}`
 Display information.
 * `cec`
    * display runtime CEC information
@@ -84,7 +84,7 @@ Display information.
    * eg. `show config`
 * `keymap`
    * display the current CEC command to key stroke mapping
-* `stats {cec|cpu}`
+* `stats {cec|cpu|tasks}`
    * display basic stats
    * eg. `show stats cec`
       * display CEC frame counters
@@ -92,6 +92,11 @@ Display information.
    * eg. `show stats cpu`
       * display uptime and CPU usage for each task
       * uptime is interesting, CPU usage by task isn't (`pico-cec` idles a lot)
+   * eg. `show stats tasks`
+      * display task priority and stack usage
+      * priority is hardcoded and largely uninteresting
+      * `stack (min)` is the minimum stack free observed
+         * if this gets close to 0 there is risk of a stack overflow
 * `version`
    * eg. `show version`
    * display the version
