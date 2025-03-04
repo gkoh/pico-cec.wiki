@@ -44,19 +44,29 @@ Perform a system query:
 ### `save`
 Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
 
-### `set (config {edid_delay_ms|physical_address} <value>)|(keymap <value>)`
+### `set (config {edid_delay_ms|logical_address|physical_address} <value>)|(device_type {playback|recording})|(keymap <value>)`
 Change a configuration parameter:
-* `config {edid_delay_ms|physical_address} <value>`
+* `config {edid_delay_ms|logical_address|physical_address} <value>`
    * `edid_delay_ms` - the delay in milliseconds during boot before issuing the EDID request over DDC
       * eg. `set config edid_delay_ms 10000`
          * delay for 10s before trying to auto-detect the physical address
          * useful to avoid interfering with HDMI source's EDID probe
       * default = 5000ms
+   * `logical_address` - hardcode the logical CEC address
+      * eg. `set config logical_address 4`
+         * use with caution, logical address must match device type
+         * avoid using if at all possible, can cause serious CEC addressing collisions
+      * default = f (unregistered, auto-allocate)
    * `physical_address` - hardcode the physical CEC address
-      * eg. `set physical_address 2200`
+      * eg. `set config physical_address 2200`
          * prevent auto-EDID and hardcode `pico-cec` to address '2.2.0.0'
          * useful if EDID probing _just won't work_
       * default = 0000 (no hardcode, use auto-EDID)
+* `device_type {playback|recording}`
+   * eg. `set device_type recording`
+      * useful to avoid logical address collisions with other devices
+      * try this _before_ hardcoding the logical address
+   * default = 4 (playback device)
 * `keymap <value>` - set the keymap
    * eg. `set keymap kodi`
       * use the kodi keymap
