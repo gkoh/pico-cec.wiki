@@ -41,6 +41,13 @@ Perform a system query:
 * eg. `query edid`
    * issue EDID request over DDC to probe physical address
 
+### `send <addr> <opcode>`
+Send a CEC opcode to the specified logical address:
+* eg. `send 0 4`
+   * send CEC code `0x4` (Image View On) to address `0x0` (TV)
+* eg. `send f 36`
+   * send CEC code `0x36` (Standby) to all devices `0xf` (broadcast)
+
 ### `save`
 Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
 
