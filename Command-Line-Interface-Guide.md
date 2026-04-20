@@ -83,6 +83,7 @@ Change a configuration parameter:
       * map CEC user command `0x71`(F1 Blue) to HID key `0x3a` (F1)
          * [CEC user command codes](https://github.com/gkoh/pico-cec/blob/0a4e76801d4e20600c64726d6823eb2ba7af1c8c/include/cec-user.h#L7)
          * [HID key codes](https://github.com/hathach/tinyusb/blob/723e0167a3d164918c1453d3941cb2b9a6a2d463/src/class/hid/hid.h#L390)
+   * default = kodi
 
 ### `show {cec|config|keymap|(stats {cec|cpu|tasks})|version}`
 Display information.
