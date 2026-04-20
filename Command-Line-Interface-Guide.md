@@ -44,7 +44,7 @@ Perform a system query:
 ### `save`
 Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
 
-### `set (config {edid_delay_ms|logical_address|physical_address} <value>)|(device_type {playback|recording})|(keymap <value>)`
+### `set (config {edid_delay_ms|logical_address|physical_address} <value>)|(device_type {playback|recording})|(keymap {kodi|mister}|(custom <cec> <hid>)))`
 Change a configuration parameter:
 * `config {edid_delay_ms|logical_address|physical_address} <value>`
    * `edid_delay_ms` - the delay in milliseconds during boot before issuing the EDID request over DDC
@@ -67,11 +67,15 @@ Change a configuration parameter:
       * useful to avoid logical address collisions with other devices
       * try this _before_ hardcoding the logical address
    * default = 4 (playback device)
-* `keymap <value>` - set the keymap
+* `keymap ({kodi|mister}(custom <cec> <hid>))` - set the keymap
    * eg. `set keymap kodi`
       * use the kodi keymap
-      * not useful today, maybe expanded in future
-   * default = kodi (only kodi is supported at this time)
+   * eg. `set keymap mister`
+      * use the MisTer keymap
+   * eg. `set custom 71 3a`
+      * map CEC user command `0x71`(F1 Blue) to HID key `0x3a` (F1)
+         * [CEC user command codes](https://github.com/gkoh/pico-cec/blob/0a4e76801d4e20600c64726d6823eb2ba7af1c8c/include/cec-user.h#L7)
+         * [HID key codes](https://github.com/hathach/tinyusb/blob/723e0167a3d164918c1453d3941cb2b9a6a2d463/src/class/hid/hid.h#L390)
 
 ### `show {cec|config|keymap|(stats {cec|cpu|tasks})|version}`
 Display information.
