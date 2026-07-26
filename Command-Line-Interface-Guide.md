@@ -41,19 +41,21 @@ Perform a system query:
 * eg. `query edid`
    * issue EDID request over DDC to probe physical address
 
-### `send <addr> <opcode>`
+### `send <addr> <opcode> [<operand>]*`
 Send a CEC opcode to the specified logical address:
 * eg. `send 0 4`
    * send CEC code `0x4` (Image View On) to address `0x0` (TV)
 * eg. `send f 36`
    * send CEC code `0x36` (Standby) to all devices `0xf` (broadcast)
+* eg. `send f 82 14 00`
+   * send CEC code `0x82` (Active Source) to all devices `0xf` (broadcast) with address `0x1400` (1.4.0.0)
 
 ### `save`
 Commit any changes introduced via `set` to non-volatile storage. These changes will persist across reboots.
 
-### `set (config {edid_delay_ms|logical_address|physical_address} <value>)|(device_type {playback|recording})|(keymap {kodi|mister}|(custom <cec> <hid>)))`
+### `set (config {edid_delay_ms|logical_address|physical_address|osd_name} <value>)|(device_type {playback|recording})|(keymap {kodi|mister}|(custom <cec> <hid>)))`
 Change a configuration parameter:
-* `config {edid_delay_ms|logical_address|physical_address} <value>`
+* `config {edid_delay_ms|logical_address|physical_address|osd_name} <value>`
    * `edid_delay_ms` - the delay in milliseconds during boot before issuing the EDID request over DDC
       * eg. `set config edid_delay_ms 10000`
          * delay for 10s before trying to auto-detect the physical address
@@ -69,6 +71,14 @@ Change a configuration parameter:
          * prevent auto-EDID and hardcode `pico-cec` to address '2.2.0.0'
          * useful if EDID probing _just won't work_
       * default = 0000 (no hardcode, use auto-EDID)
+   * `osd_name` - On Screen Display name
+      * eg. `set config osd_name bazzite`
+         * `pico-cec` identifies itself as `bazzite`
+      * eg. `set config osd_name "My Player"`
+         * `pico-cec` identifies as "My Player"
+      * default = `Pico-CEC`
+      * maximum 14 characters, printable ASCII only
+
 * `device_type {playback|recording}`
    * eg. `set device_type recording`
       * useful to avoid logical address collisions with other devices
